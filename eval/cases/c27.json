@@ -1,0 +1,17 @@
+{
+  "id": "c27",
+  "tenant_id": "t_acme",
+  "messages": [
+    "看一下环比变化"
+  ],
+  "expect": {
+    "tools_must": [],
+    "tools_forbid": [],
+    "calls": [],
+    "check": {
+      "type": "none"
+    },
+    "chart": false,
+    "final_contains": "趋势"
+  }
+}

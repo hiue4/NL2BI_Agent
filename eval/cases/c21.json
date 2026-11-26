@@ -1,0 +1,29 @@
+{
+  "id": "c21",
+  "tenant_id": "t_acme",
+  "messages": [
+    "我要查耳机的价格",
+    "数码耳机0 这个"
+  ],
+  "expect": {
+    "tools_must": [
+      "resolve_entity"
+    ],
+    "tools_forbid": [],
+    "calls": [
+      {
+        "tool": "resolve_entity",
+        "args": {
+          "keyword": "耳机",
+          "entity_type": "product"
+        }
+      }
+    ],
+    "check": {
+      "type": "min_rows",
+      "min_rows": 2
+    },
+    "chart": false,
+    "final_contains": ""
+  }
+}

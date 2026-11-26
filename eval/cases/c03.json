@@ -1,0 +1,28 @@
+{
+  "id": "c03",
+  "tenant_id": "t_acme",
+  "messages": [
+    "p_001 这个商品卖多少钱"
+  ],
+  "expect": {
+    "tools_must": [
+      "query_current_price"
+    ],
+    "tools_forbid": [],
+    "calls": [
+      {
+        "tool": "query_current_price",
+        "args": {
+          "product_id": "p_001",
+          "limit": 20
+        }
+      }
+    ],
+    "check": {
+      "type": "row_count",
+      "oracle_sql": "SELECT 1"
+    },
+    "chart": false,
+    "final_contains": ""
+  }
+}

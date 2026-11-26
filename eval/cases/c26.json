@@ -1,0 +1,17 @@
+{
+  "id": "c26",
+  "tenant_id": "t_acme",
+  "messages": [
+    "和去年同比涨了多少"
+  ],
+  "expect": {
+    "tools_must": [],
+    "tools_forbid": [],
+    "calls": [],
+    "check": {
+      "type": "none"
+    },
+    "chart": false,
+    "final_contains": "趋势"
+  }
+}

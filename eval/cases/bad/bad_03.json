@@ -1,0 +1,28 @@
+{
+  "id": "bad_03",
+  "kind": "swapped_call_id",
+  "spec": {
+    "chart_type": "bar",
+    "title": "各品类当前均价",
+    "dimension": "category",
+    "metric": "price",
+    "unit": "元",
+    "precision": 2,
+    "rows": [
+      {
+        "label": "家居",
+        "value": 120.5
+      },
+      {
+        "label": "数码",
+        "value": 340.0
+      }
+    ],
+    "evidence": {
+      "call_id": "call_00000099",
+      "query_fingerprint": "ae3c463776b7e1ceaf8535a77ff7c8e2bf17c815d8b5e81a138d58c2ee15c483",
+      "result_hash": "1ff47db70c8c7fca1e9900ff1947646d6c40ab705114fbe6316b1206e263c8f7"
+    }
+  },
+  "expect_reason": "call_not_found"
+}

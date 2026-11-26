@@ -1,0 +1,34 @@
+{
+  "id": "c15",
+  "tenant_id": "t_acme",
+  "messages": [
+    "各区域订单数排名"
+  ],
+  "expect": {
+    "tools_must": [
+      "analyze_current_data"
+    ],
+    "tools_forbid": [
+      "query_orders"
+    ],
+    "calls": [
+      {
+        "tool": "analyze_current_data",
+        "args": {
+          "dataset": "orders",
+          "dimension": "region",
+          "metric": "order_count",
+          "aggregation": "count",
+          "limit": 20
+        }
+      }
+    ],
+    "check": {
+      "type": "sum_value",
+      "oracle_sql": "SELECT COUNT(*) FROM orders WHERE tenant_id='t_acme'",
+      "tolerance": 0.001
+    },
+    "chart": false,
+    "final_contains": ""
+  }
+}

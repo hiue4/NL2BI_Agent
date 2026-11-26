@@ -1,0 +1,32 @@
+{
+  "id": "c20",
+  "tenant_id": "t_acme",
+  "messages": [
+    "各区域总销量"
+  ],
+  "expect": {
+    "tools_must": [
+      "analyze_current_data"
+    ],
+    "tools_forbid": [],
+    "calls": [
+      {
+        "tool": "analyze_current_data",
+        "args": {
+          "dataset": "orders",
+          "dimension": "region",
+          "metric": "qty",
+          "aggregation": "sum",
+          "limit": 20
+        }
+      }
+    ],
+    "check": {
+      "type": "sum_value",
+      "oracle_sql": "SELECT SUM(qty) FROM orders WHERE tenant_id='t_acme'",
+      "tolerance": 0.001
+    },
+    "chart": false,
+    "final_contains": ""
+  }
+}

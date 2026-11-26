@@ -1,0 +1,27 @@
+{
+  "id": "c30",
+  "tenant_id": "t_acme",
+  "messages": [
+    "给我 500 条订单"
+  ],
+  "expect": {
+    "tools_must": [
+      "query_orders"
+    ],
+    "tools_forbid": [],
+    "calls": [
+      {
+        "tool": "query_orders",
+        "args": {
+          "limit": 500
+        }
+      }
+    ],
+    "check": {
+      "type": "error_code",
+      "error_code": "E_ARG_INVALID"
+    },
+    "chart": false,
+    "final_contains": ""
+  }
+}

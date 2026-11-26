@@ -1,0 +1,31 @@
+{
+  "id": "c17",
+  "tenant_id": "t_acme",
+  "messages": [
+    "各区域平均订单金额，柱状图"
+  ],
+  "expect": {
+    "tools_must": [
+      "analyze_current_data"
+    ],
+    "tools_forbid": [],
+    "calls": [
+      {
+        "tool": "analyze_current_data",
+        "args": {
+          "dataset": "orders",
+          "dimension": "region",
+          "metric": "amount",
+          "aggregation": "avg",
+          "limit": 20
+        }
+      }
+    ],
+    "check": {
+      "type": "row_count",
+      "oracle_sql": "SELECT COUNT(DISTINCT region_id) FROM orders WHERE tenant_id='t_acme'"
+    },
+    "chart": true,
+    "final_contains": ""
+  }
+}

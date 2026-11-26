@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+      - name: Unit + integration + eval-schema tests
+        run: python -m pytest -q
+      - name: Seed demo database
+        run: python -c "from db.seed import seed; seed('data/nl2bi.db', reset=True)"
+      - name: Golden set (harness mode)
+        run: python eval/run.py --cases eval/cases --out eval/report.json
+      - name: Evidence bad cases
+        run: python eval/run.py --cases eval/cases/bad --out eval/report_bad.json --expect-reject
+      - name: Spec lint
+        run: python tools/spec_lint.py DEV_SPEC.md

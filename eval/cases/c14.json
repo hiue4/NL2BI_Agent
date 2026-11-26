@@ -1,0 +1,34 @@
+{
+  "id": "c14",
+  "tenant_id": "t_acme",
+  "messages": [
+    "各品类有多少个商品在售"
+  ],
+  "expect": {
+    "tools_must": [
+      "analyze_current_data"
+    ],
+    "tools_forbid": [
+      "query_current_price"
+    ],
+    "calls": [
+      {
+        "tool": "analyze_current_data",
+        "args": {
+          "dataset": "current_price",
+          "dimension": "category",
+          "metric": "price",
+          "aggregation": "count",
+          "limit": 20
+        }
+      }
+    ],
+    "check": {
+      "type": "sum_value",
+      "oracle_sql": "SELECT COUNT(*) FROM v_current_price WHERE tenant_id='t_acme'",
+      "tolerance": 0.001
+    },
+    "chart": false,
+    "final_contains": ""
+  }
+}

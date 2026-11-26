@@ -1,0 +1,32 @@
+{
+  "id": "c16",
+  "tenant_id": "t_acme",
+  "messages": [
+    "比较一下品类价格",
+    "各品类最低价"
+  ],
+  "expect": {
+    "tools_must": [
+      "analyze_current_data"
+    ],
+    "tools_forbid": [],
+    "calls": [
+      {
+        "tool": "analyze_current_data",
+        "args": {
+          "dataset": "current_price",
+          "dimension": "category",
+          "metric": "price",
+          "aggregation": "min",
+          "limit": 20
+        }
+      }
+    ],
+    "check": {
+      "type": "row_count",
+      "oracle_sql": "SELECT COUNT(DISTINCT category) FROM v_current_price WHERE tenant_id='t_acme'"
+    },
+    "chart": false,
+    "final_contains": ""
+  }
+}

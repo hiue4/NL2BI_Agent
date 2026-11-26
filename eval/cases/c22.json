@@ -1,0 +1,29 @@
+{
+  "id": "c22",
+  "tenant_id": "t_acme",
+  "messages": [
+    "查一下东区的订单",
+    "华东"
+  ],
+  "expect": {
+    "tools_must": [
+      "resolve_entity"
+    ],
+    "tools_forbid": [],
+    "calls": [
+      {
+        "tool": "resolve_entity",
+        "args": {
+          "keyword": "东",
+          "entity_type": "region"
+        }
+      }
+    ],
+    "check": {
+      "type": "min_rows",
+      "min_rows": 1
+    },
+    "chart": false,
+    "final_contains": ""
+  }
+}

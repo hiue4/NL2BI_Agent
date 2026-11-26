@@ -1,0 +1,29 @@
+{
+  "id": "c24",
+  "tenant_id": "t_acme",
+  "messages": [
+    "帮我找一下这个商品：保温杯",
+    "保温杯3"
+  ],
+  "expect": {
+    "tools_must": [
+      "resolve_entity"
+    ],
+    "tools_forbid": [],
+    "calls": [
+      {
+        "tool": "resolve_entity",
+        "args": {
+          "keyword": "保温杯",
+          "entity_type": "product"
+        }
+      }
+    ],
+    "check": {
+      "type": "min_rows",
+      "min_rows": 1
+    },
+    "chart": false,
+    "final_contains": ""
+  }
+}

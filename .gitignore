@@ -1,0 +1,20 @@
+﻿# 运行时生成物
+data/
+eval/report.json
+eval/report_bad.json
+web/dist/
+web/node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
+
+# 本地配置
+.env
+
+# 编辑器
+.idea/
+.vscode/

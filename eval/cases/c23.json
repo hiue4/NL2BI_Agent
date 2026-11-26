@@ -1,0 +1,29 @@
+{
+  "id": "c23",
+  "tenant_id": "t_acme",
+  "messages": [
+    "食品类现在什么价",
+    "食品"
+  ],
+  "expect": {
+    "tools_must": [
+      "resolve_entity"
+    ],
+    "tools_forbid": [],
+    "calls": [
+      {
+        "tool": "resolve_entity",
+        "args": {
+          "keyword": "食品",
+          "entity_type": "category"
+        }
+      }
+    ],
+    "check": {
+      "type": "min_rows",
+      "min_rows": 1
+    },
+    "chart": false,
+    "final_contains": ""
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "bad_08",
+  "kind": "missing_evidence",
+  "spec": {
+    "chart_type": "bar",
+    "title": "各品类当前均价",
+    "dimension": "category",
+    "metric": "price",
+    "unit": "元",
+    "precision": 2,
+    "rows": [
+      {
+        "label": "家居",
+        "value": 120.5
+      },
+      {
+        "label": "数码",
+        "value": 340.0
+      }
+    ]
+  },
+  "expect_reason": "missing_evidence"
+}

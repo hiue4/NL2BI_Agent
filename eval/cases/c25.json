@@ -1,0 +1,17 @@
+{
+  "id": "c25",
+  "tenant_id": "t_acme",
+  "messages": [
+    "近半年价格走势如何"
+  ],
+  "expect": {
+    "tools_must": [],
+    "tools_forbid": [],
+    "calls": [],
+    "check": {
+      "type": "none"
+    },
+    "chart": false,
+    "final_contains": "趋势"
+  }
+}

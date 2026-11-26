@@ -1,0 +1,27 @@
+{
+  "id": "c01",
+  "tenant_id": "t_acme",
+  "messages": [
+    "现在有哪些商品在售，价格多少"
+  ],
+  "expect": {
+    "tools_must": [
+      "query_current_price"
+    ],
+    "tools_forbid": [],
+    "calls": [
+      {
+        "tool": "query_current_price",
+        "args": {
+          "limit": 20
+        }
+      }
+    ],
+    "check": {
+      "type": "row_count",
+      "oracle_sql": "SELECT COUNT(*) FROM v_current_price WHERE tenant_id='t_acme'"
+    },
+    "chart": false,
+    "final_contains": ""
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "c06",
+  "tenant_id": "t_acme",
+  "messages": [
+    "先给我看前 5 个商品价格"
+  ],
+  "expect": {
+    "tools_must": [
+      "query_current_price"
+    ],
+    "tools_forbid": [],
+    "calls": [
+      {
+        "tool": "query_current_price",
+        "args": {
+          "limit": 5
+        }
+      }
+    ],
+    "check": {
+      "type": "row_count",
+      "oracle_sql": "SELECT 5"
+    },
+    "chart": false,
+    "final_contains": ""
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "c18",
+  "tenant_id": "t_acme",
+  "messages": [
+    "各月订单金额合计"
+  ],
+  "expect": {
+    "tools_must": [
+      "analyze_current_data"
+    ],
+    "tools_forbid": [],
+    "calls": [
+      {
+        "tool": "analyze_current_data",
+        "args": {
+          "dataset": "orders",
+          "dimension": "month",
+          "metric": "amount",
+          "aggregation": "sum",
+          "limit": 20
+        }
+      }
+    ],
+    "check": {
+      "type": "sum_value",
+      "oracle_sql": "SELECT SUM(amount_cents)/100.0 FROM orders WHERE tenant_id='t_acme'",
+      "tolerance": 0.05
+    },
+    "chart": false,
+    "final_contains": ""
+  }
+}

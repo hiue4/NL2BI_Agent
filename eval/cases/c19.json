@@ -1,0 +1,31 @@
+{
+  "id": "c19",
+  "tenant_id": "t_acme",
+  "messages": [
+    "各品类最高价，柱状图"
+  ],
+  "expect": {
+    "tools_must": [
+      "analyze_current_data"
+    ],
+    "tools_forbid": [],
+    "calls": [
+      {
+        "tool": "analyze_current_data",
+        "args": {
+          "dataset": "current_price",
+          "dimension": "category",
+          "metric": "price",
+          "aggregation": "max",
+          "limit": 20
+        }
+      }
+    ],
+    "check": {
+      "type": "row_count",
+      "oracle_sql": "SELECT COUNT(DISTINCT category) FROM v_current_price WHERE tenant_id='t_acme'"
+    },
+    "chart": true,
+    "final_contains": ""
+  }
+}

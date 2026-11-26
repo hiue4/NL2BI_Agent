@@ -1,0 +1,17 @@
+{
+  "id": "c28",
+  "tenant_id": "t_acme",
+  "messages": [
+    "对比去年同期的销量"
+  ],
+  "expect": {
+    "tools_must": [],
+    "tools_forbid": [],
+    "calls": [],
+    "check": {
+      "type": "none"
+    },
+    "chart": false,
+    "final_contains": "趋势"
+  }
+}
